@@ -1,41 +1,35 @@
 class Solution {
-    public int largestRectangleArea(int[] arr) {
-        int max = -1;
-        int n = arr.length;
-        int []nse = nse(arr);
-        int []pse = pse(arr);
+    public int largestRectangleArea(int[] nums) {
+        int n = nums.length;
+        int []nse = NSE(nums,n);
+        int []pse = PSE(nums,n);
+        int ans = -1;
         for(int i=0;i<n;i++){
-            int area = (nse[i]-pse[i]-1)*arr[i];
-            // int j = i,k = i;
-            // while(j>=0 && arr[j]>=arr[i]) j--;
-            // while(k<n && arr[k]>=arr[i]) k++;
-            // int area = (k-j-1)*arr[i];
-            max = Math.max(max,area);
-        }
-        return max;
-    }
-    public int[] pse(int []arr){
-        Stack<Integer> pse = new Stack<>();
-        int n = arr.length;
-        int[]ans = new int[n];
-        for(int i=0;i<n;i++){
-            while(!pse.isEmpty() && arr[pse.peek()]>=arr[i]) pse.pop();
-            if(pse.isEmpty()) ans[i] = -1;
-            else ans[i] = pse.peek();
-            pse.push(i);
+            int ar = (nse[i]-pse[i]-1)*nums[i];
+            ans = Math.max(ans,ar);
         }
         return ans;
     }
-    public int[] nse(int []arr){
-        Stack<Integer> nse = new Stack<>();
-        int n = arr.length;
-        int[]ans = new int[n];
+    int[] NSE(int []nums,int n){
+        int[]nse = new int[n];
+        Stack<Integer> st = new Stack<>();
         for(int i=n-1;i>=0;i--){
-            while(!nse.isEmpty() && arr[nse.peek()]>=arr[i]) nse.pop();
-            if(nse.isEmpty()) ans[i] = n;
-            else ans[i] = nse.peek();
-            nse.push(i);
+            while(!st.isEmpty() && nums[st.peek()]>=nums[i]) st.pop();
+            if(!st.isEmpty()) nse[i] = st.peek();
+            else nse[i] = n;
+            st.push(i);
         }
-        return ans;
+        return nse;
+    }
+    int[] PSE(int []nums,int n){
+        int []pse = new int[n];
+        Stack<Integer> st = new Stack<>();
+        for(int i=0;i<n;i++){
+            while(!st.isEmpty() && nums[st.peek()]>=nums[i]) st.pop();
+            if(!st.isEmpty()) pse[i] = st.peek();
+            else pse[i] = -1;
+            st.push(i);
+        }
+        return pse;
     }
 }
