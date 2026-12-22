@@ -1,21 +1,21 @@
 class Solution {
-    void f(int ind,int []nums,List<Integer> temp,List<List<Integer>> ans){
-
-        ans.add(new ArrayList<>(temp));
-
-        for(int i=ind;i<nums.length;i++){
-            if(i>ind && nums[i]==nums[i-1]) continue;
-            temp.add(nums[i]);
-            f(i+1,nums,temp,ans);
-            temp.remove(temp.size()-1);
+    void f(int []nums,List<List<Integer>> ans){
+        int n = nums.length;
+        for(int j=0;j<(1<<n);j++){
+            List<Integer> temp = new ArrayList<>();
+            for(int i=0;i<n;i++){
+                if((j&(1<<i))!=0){
+                    temp.add(nums[i]);
+                }
+            }
+            if(!ans.contains(temp)) ans.add(temp);
         }
+        
     }
     public List<List<Integer>> subsetsWithDup(int[] nums) {
         Arrays.sort(nums);
-        List<Integer> temp=new ArrayList<>();
         List<List<Integer>> ans=new ArrayList<>();
-
-        f(0,nums,temp,ans);
+        f(nums,ans);
         return ans;
     }
 }
