@@ -6,7 +6,6 @@ class NumArray {
             this.sum[i+1] = this.sum[i]+nums[i];
         }
     }
-    
     public int sumRange(int left, int right) {
         return this.sum[right+1]-this.sum[left];
     }
