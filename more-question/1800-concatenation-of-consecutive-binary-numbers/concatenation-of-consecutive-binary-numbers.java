@@ -1,15 +1,12 @@
 class Solution {
     public int concatenatedBinary(int n) {
-        StringBuilder sb = new StringBuilder();
-        for(int i=1;i<=n;i++){
-            sb.append(Integer.toBinaryString(i));
-        }
-        long val = 0;
         int mod = 1000000007;
-        for(int i=0;i<sb.length();i++){
-            int bit = sb.charAt(i)-'0';
-            val = (val*2+bit)%mod;
+        long ans = 0;
+        int bit = 0;
+        for(int i=1;i<=n;i++){
+            if((i&(i-1))==0) bit++;
+            ans = ((ans << bit) | i) % mod;
         }
-        return (int)(val%1000000007);
+        return (int)ans;
     }
 }
