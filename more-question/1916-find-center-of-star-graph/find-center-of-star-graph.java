@@ -6,9 +6,9 @@ class Solution {
             map.put(edges[i][1], map.getOrDefault(edges[i][1], 0) + 1);
         }
         return map.entrySet()
-          .stream()
-          .max(Map.Entry.comparingByValue())
-          .map(Map.Entry::getKey)
-          .orElse(null);
+                .stream()
+                .max(Map.Entry.comparingByValue())
+                .map(Map.Entry::getKey)
+                .orElse(null);
     }
 }
